@@ -1,0 +1,50 @@
+{
+  "source": "MIT OCW 14.01 Fall 2023, Lecture 1, 15:06-16:36",
+  "licence": "CC BY-NC-SA 4.0",
+  "moments": [
+    {
+      "at_s": 22,
+      "what": "Figure 1-1: Market for Roses",
+      "printed_numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "facts": {
+        "names it supply and demand": [
+          "supply",
+          "demand"
+        ],
+        "price on the vertical axis": [
+          "price",
+          "vertical"
+        ],
+        "roses on the horizontal axis": [
+          "roses",
+          "horizontal"
+        ],
+        "demand slopes down": [
+          "demand",
+          "down"
+        ],
+        "supply slopes up": [
+          "supply",
+          "up"
+        ],
+        "equilibrium price 3 dollars": [
+          "3 dollars"
+        ],
+        "equilibrium quantity 600": [
+          "600"
+        ]
+      }
+    }
+  ]
+}

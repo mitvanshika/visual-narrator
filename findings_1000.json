@@ -1,0 +1,188 @@
+[
+  {
+    "case": "original sentence",
+    "text": "It is a supply and demand graph with quantity on the horizontal axis from zero to 1000 roses, and price on the vertical axis from zero to 4 dollars.",
+    "run": 1,
+    "json_config": null,
+    "audio": "cache/tts_e49fb836cd1a.wav",
+    "session_id": "6WD68Koysz0",
+    "stt_heard": "It is a supply and demand graph with quantity on the horizontal axis from 0 to 1,000 roses, and price on the vertical axis from $0 to $4.",
+    "numbers_ok": true
+  },
+  {
+    "case": "original sentence",
+    "text": "It is a supply and demand graph with quantity on the horizontal axis from zero to 1000 roses, and price on the vertical axis from zero to 4 dollars.",
+    "run": 2,
+    "json_config": null,
+    "audio": "cache/tts_0fb88844455e.wav",
+    "session_id": "vAKzf2RDPTM",
+    "stt_heard": "It is a supply and demand graph with quantity on the horizontal axis from 0 to 1,000 roses, and price on the vertical axis from 0 to $4.",
+    "numbers_ok": true
+  },
+  {
+    "case": "original sentence",
+    "text": "It is a supply and demand graph with quantity on the horizontal axis from zero to 1000 roses, and price on the vertical axis from zero to 4 dollars.",
+    "run": 3,
+    "json_config": null,
+    "audio": "cache/tts_5ee5d213c87e.wav",
+    "session_id": "CClskj02JeI",
+    "stt_heard": "It is a supply and demand graph with quantity on the horizontal axis from 0 to 1,000 roses, and price on the vertical axis from 0 to $4.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, digits",
+    "text": "The axis runs from 0 to 1000.",
+    "run": 1,
+    "json_config": null,
+    "audio": "cache/tts_7f6871e662a1.wav",
+    "session_id": "WIrdo0CldmY",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, digits",
+    "text": "The axis runs from 0 to 1000.",
+    "run": 2,
+    "json_config": null,
+    "audio": "cache/tts_dbd6d38ef565.wav",
+    "session_id": "7zQt8aXJ71Y",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, digits",
+    "text": "The axis runs from 0 to 1000.",
+    "run": 3,
+    "json_config": null,
+    "audio": "cache/tts_25cd10de73b2.wav",
+    "session_id": "iUIndtt4bkA",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, comma",
+    "text": "The axis runs from 0 to 1,000.",
+    "run": 1,
+    "json_config": null,
+    "audio": "cache/tts_a7798db498be.wav",
+    "session_id": "OcstuMLXg04",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, comma",
+    "text": "The axis runs from 0 to 1,000.",
+    "run": 2,
+    "json_config": null,
+    "audio": "cache/tts_07e09d8aeba8.wav",
+    "session_id": "WeC2vLuGVMA",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, comma",
+    "text": "The axis runs from 0 to 1,000.",
+    "run": 3,
+    "json_config": null,
+    "audio": "cache/tts_6cba0cbec4f6.wav",
+    "session_id": "-5kG1Us-fIg",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, words",
+    "text": "The axis runs from zero to one thousand.",
+    "run": 1,
+    "json_config": null,
+    "audio": "cache/tts_c292da53bc68.wav",
+    "session_id": "N23ZLzp0k0s",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, words",
+    "text": "The axis runs from zero to one thousand.",
+    "run": 2,
+    "json_config": null,
+    "audio": "cache/tts_0f3a8773d83f.wav",
+    "session_id": "kAPMjOJmef4",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, words",
+    "text": "The axis runs from zero to one thousand.",
+    "run": 3,
+    "json_config": null,
+    "audio": "cache/tts_3f7c19f9e4c9.wav",
+    "session_id": "0Zpf7g1bxfA",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, rewrite_rules",
+    "text": "The axis runs from 0 to 1000.",
+    "run": 1,
+    "json_config": {
+      "rewrite_rules": "en"
+    },
+    "audio": "cache/tts_51b410af6c4f.wav",
+    "session_id": "HKm2wGwamXU",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, rewrite_rules",
+    "text": "The axis runs from 0 to 1000.",
+    "run": 2,
+    "json_config": {
+      "rewrite_rules": "en"
+    },
+    "audio": "cache/tts_7a4bd204d2a6.wav",
+    "session_id": "HpilSB5bZjo",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "short, rewrite_rules",
+    "text": "The axis runs from 0 to 1000.",
+    "run": 3,
+    "json_config": {
+      "rewrite_rules": "en"
+    },
+    "audio": "cache/tts_3a2389c8d799.wav",
+    "session_id": "rtHfNtQugi0",
+    "stt_heard": "The axis runs from 0 to 1,000.",
+    "numbers_ok": true
+  },
+  {
+    "case": "number alone",
+    "text": "There are 1000 roses.",
+    "run": 1,
+    "json_config": null,
+    "audio": "cache/tts_231a5049716b.wav",
+    "session_id": "MWkLcdVdLi4",
+    "stt_heard": "There are 1,000 roses.",
+    "numbers_ok": true
+  },
+  {
+    "case": "number alone",
+    "text": "There are 1000 roses.",
+    "run": 2,
+    "json_config": null,
+    "audio": "cache/tts_afdc89bc0572.wav",
+    "session_id": "S5mhgWA0OmY",
+    "stt_heard": "There are 1,000 roses.",
+    "numbers_ok": true
+  },
+  {
+    "case": "number alone",
+    "text": "There are 1000 roses.",
+    "run": 3,
+    "json_config": null,
+    "audio": "cache/tts_403646a38251.wav",
+    "session_id": "_bIOG1mkS3M",
+    "stt_heard": "There are 1,000 roses.",
+    "numbers_ok": true
+  }
+]
