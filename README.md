@@ -7,16 +7,27 @@ Lecturers say *"as you can see from this graph…"* and never say what the graph
 
 Visual Narrator watches a lecture, finds the moments that depend on a graph, **pauses the video and explains the graph aloud** in a Gradium narrator voice, then **answers spoken follow-up questions** about it.
 
+### Lectures used
+| Clip | Source | Part used |
+|---|---|---|
+| **roses** | [MIT OCW 14.01 Principles of Microeconomics, Fall 2023 — Lecture 1](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/resources/lec-1-introduction-to-principles-of-microeconomics-and-supply-demand/) | 15:06 – 16:36 |
+| **wages** | [MIT OCW 14.310x Data Analysis for Social Scientists, Spring 2023 — Lecture 23](https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/14310x-lecture-23_360p_16_9.mp4) | from 38:52 |
+| **syn_coffee**, **supply_shift** | Synthetic lectures drawn in the notebook (every number known) | — |
+
+MIT OpenCourseWare content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
 ## Demo
 
 [![Slide titled Market for Roses: a supply and a demand curve crossing at 3 dollars and 600 roses](ui/media/roses-graph.jpg)](demo/roses.mp4)
 
-- [`demo/roses.mp4`](demo/roses.mp4): MIT 14.01, Lecture 1 (Jonathan Gruber), supply and demand for roses.
-- [`demo/wages.mp4`](demo/wages.mp4): MIT 14.310x, Lecture 23 (Esther Duflo), a hard-to-read 3D bar chart of wage changes.
-- [`demo/supply_shift.mp4`](demo/supply_shift.mp4): synthetic lecture on the market for wheat. Supply shifts left after a frost, and the second description covers only the change.
-- [`demo/syn_coffee.mp4`](demo/syn_coffee.mp4): synthetic lecture on the market for coffee. Supply shifts right after a great harvest.
+Click a clip to open or download it.
 
-GitHub does not play these videos inside the README. Click a link to open or download the file.
+| Narrated clip | Lecture | Length |
+|---|---|---|
+| [`roses`](demo/roses.mp4) | MIT 14.01, Lecture 1 (Jonathan Gruber): supply and demand for roses | 2:26 |
+| [`wages`](demo/wages.mp4) | MIT 14.310x, Lecture 23 (Esther Duflo): a hard-to-read 3D bar chart of wage changes | 2:32 |
+| [`supply_shift`](demo/supply_shift.mp4) | Synthetic: market for wheat, supply shifts left after a frost. The second description covers only the change | 1:32 |
+| [`syn_coffee`](demo/syn_coffee.mp4) | Synthetic: market for coffee, supply shifts right after a great harvest | 1:44 |
 
 Listen for: a short AI introduction → the teacher → the video freezes on the graph → a soft two-note chime → the AI narrator describes the graph → the lecture continues.
 
@@ -83,7 +94,6 @@ The fact scores for each clip are in [`scores/`](scores/).
 | 1 | **Keyword boosting fixes real lecture mishearings.** Without boosting, STT wrote "the price of *rose* is low/high" (the professor said "roses"), on two runs. With `keywords` boost 3 both were correct and nothing was inserted wrongly; boost 6 gave no further gain. WER 10.1% → 9.4%. | VUltbotDygg |
 | 2 | **"1,000" came back wrong.** "The number of roses from 0 to 1,000" was heard back as "from 0 to 10,000". Writing "one thousand" fixed it, so numbers are now spoken as words. | _wKGHl8Rx-A |
 | 3 | **Greek letters are misread; a pronunciation dictionary fixes them.** "The angle θ is 45° and π is about 3.14" was heard as "The angle *thuff*… and *pH* is about 3.14". Mean WER over 4 symbol sentences: raw 7%, `rewrite_rules` 5%, our normaliser 2%, Gradium pronunciation dictionary 2%. | Da7CeBWm0-Y, 4FURq7YltQo |
-| 4 | **The AI watermark survives our export**: detected in the raw narration and in the re-encoded MP4 audio (confidence 1.00); the real lecture was not flagged (0.97). | – |
 
 ## Run it
 
@@ -106,7 +116,7 @@ After `GEMINI_MODEL`, the order is `gemini-3.6-flash`, `gemini-3.8-flash`, `gemi
 
 ### The notebook
 
-[`gradium-voice-challenge (8).ipynb`](<gradium-voice-challenge (8).ipynb>) runs on the TensorTonic hosted notebook or in your own Jupyter.
+[`gradium-voice-challenge (9).ipynb`](<gradium-voice-challenge (9).ipynb>) runs on the TensorTonic hosted notebook or in your own Jupyter.
 
 1. Give it the keys as environment variables. **The notebook does not read `.env` itself.**
    - On TensorTonic: add them in the notebook's key tab.
