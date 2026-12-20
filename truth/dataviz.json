@@ -1,0 +1,156 @@
+{
+  "source": "MIT OCW 14.310x Spring 2023, Lecture 23: Visualizing Data, 39:34-45:08",
+  "licence": "CC BY-NC-SA 4.0",
+  "moments": [
+    {
+      "at_s": 0,
+      "what": "3D bar chart: Change in real weekly wages of US-born workers by group, 1990-2006",
+      "printed_numbers": [
+        0.4,
+        5.4,
+        1.2,
+        1.3,
+        3.0,
+        3,
+        11.3,
+        6.0,
+        6,
+        0,
+        0.0,
+        2,
+        2.0,
+        4,
+        4.0,
+        8,
+        8.0,
+        10,
+        10.0,
+        12,
+        12.0,
+        20,
+        1990,
+        2006
+      ],
+      "facts": {
+        "bar chart": [
+          "bar"
+        ],
+        "wage change": [
+          "wage"
+        ],
+        "young and old workers": [
+          "young|younger",
+          "old|older"
+        ],
+        "groups by education": [
+          "high school",
+          "college"
+        ],
+        "college graduates gain most, 11.3 percent": [
+          "college graduate",
+          "11.3 percent"
+        ],
+        "biggest loss 5.4 percent": [
+          "5.4 percent"
+        ]
+      }
+    },
+    {
+      "at_s": 87,
+      "what": "Figure 2: Discounted Expected Lifetime Earnings (6 bars, no values printed on bars)",
+      "printed_numbers": [
+        2,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000,
+        1100,
+        1,
+        3,
+        2.0,
+        3.0,
+        3.75
+      ],
+      "facts": {
+        "bar chart": [
+          "bar"
+        ],
+        "lifetime earnings": [
+          "lifetime",
+          "earning"
+        ],
+        "income in thousands on the vertical axis": [
+          "thousand",
+          "vertical"
+        ],
+        "vertical axis 400 to 1100": [
+          "400",
+          "1100"
+        ],
+        "no school up to graduating by GPA": [
+          "no school",
+          "gpa"
+        ]
+      }
+    },
+    {
+      "at_s": 156,
+      "what": "Figure 6A: A Spaghetti Chart, Initial DI Worker Awards by Major Cause of Disability, 1975-2010",
+      "printed_numbers": [
+        6,
+        27,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        1975,
+        1980,
+        1985,
+        1990,
+        1996,
+        2000,
+        2005,
+        2010
+      ],
+      "facts": {
+        "line chart": [
+          "line"
+        ],
+        "disability awards": [
+          "disability",
+          "award"
+        ],
+        "years on the horizontal axis 1975 to 2010": [
+          "horizontal",
+          "1975",
+          "2010"
+        ],
+        "percent on the vertical axis": [
+          "vertical",
+          "percent"
+        ],
+        "names all four causes": [
+          "mental",
+          "cancer",
+          "circulatory",
+          "musculoskeletal"
+        ],
+        "circulatory goes down": [
+          "circulatory",
+          "down|fall|falls|decline|declines|drop|drops|decrease"
+        ],
+        "mental rises": [
+          "mental",
+          "rise|rises|up|increase|increases|higher|climb"
+        ]
+      }
+    }
+  ]
+}

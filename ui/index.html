@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Visual Narrator demo</title>
+<meta name="claude:search" content="A showcase page for Visual Narrator, a tool that pauses lecture videos and describes their graphs aloud for blind and low-vision students. Visitors play two narrated lectures with a live description popup and hover previews, then try audio examples of each feature: chime, chapters, symbol pronunciation, number checks, spoken questions, voices and AI marking. Deep rose, gold and teal colours with large, readable type.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+/* Gold is always the narrator, teal is always the teacher: in the timeline, the bars and the labels. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#1b0d12);--ink:light-dark(#2a0a14,#f8edf0);--soft:light-dark(#6b4550,#cfb3bb);--line:light-dark(#e3cfd5,#4a2833);
+ --rose:light-dark(#6d0f2b,#3d0819);--gold:#f3bd3c;--teal:#1f9aa0;--focus:light-dark(#0b5c63,#f3bd3c);
+ --goldband:light-dark(#f9d066,#3b2a08);--tealband:light-dark(#0b5259,#07343a);--good:light-dark(#0b5c63,#6fd3d6);--bad:light-dark(#a3123b,#ff9db3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;font-weight:800;line-height:1.3}
+p{max-width:66ch}img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+button{font:inherit;font-weight:600;color:inherit;cursor:pointer;min-height:44px;border-radius:8px}
+.band{padding:clamp(44px,6vw,84px) max(16px,calc((100vw - 1200px)/2),4vw)}
+.lead{margin-top:14px}.note{font-size:15px;color:var(--soft);margin-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.two.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#2a0a14;padding:10px 14px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--rose);color:#fff;display:flex;align-items:center;gap:8px 28px;padding:8px max(16px,calc((100vw - 1200px)/2),4vw);--focus:var(--gold)}
+header strong{flex:none;font-weight:800;font-size:19px;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:9px 11px;font-size:16px;border-radius:6px}nav a:hover{background:#ffffff1f}
+
+/* player */
+#watch{background:var(--rose);color:#fff;padding-top:clamp(24px,3vw,40px);--focus:var(--gold)}
+.intro{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px 40px;align-items:end;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pick button,.ctl button,.mini{background:none;border:2px solid #ffffff66;padding:6px 14px}
+.pick button:hover,.ctl button:hover,.mini:hover{border-color:#fff}
+.pick button[aria-pressed=true]{background:#fff;color:#6d0f2b;border-color:#fff}
+#stage{position:relative;background:#16050a;border-radius:10px;overflow:hidden}
+#stage video{width:100%;aspect-ratio:16/9;object-fit:contain;cursor:pointer}
+#stage:fullscreen{border-radius:0;display:grid;place-items:center}#stage:fullscreen video{height:100%}
+.pop{position:absolute;top:2.5%;left:2.5%;right:2.5%;background:#2a0a14;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:9px 14px;visibility:hidden;font-size:17px;line-height:1.4;box-shadow:0 8px 24px #0006}
+.pop.on{visibility:visible;animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+.pop b{color:var(--gold);display:block;font-size:15px}
+.off .pop{display:none}
+#track{position:relative;height:44px;margin-top:10px}
+#bar{position:absolute;inset:14px 0;border-radius:5px;overflow:hidden;background:var(--teal)}
+#bar i{position:absolute;top:0;bottom:0;background:var(--gold)}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;background:none;cursor:pointer}
+#seek::-webkit-slider-thumb{appearance:none;width:6px;height:34px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #2a0a14}
+#seek::-moz-range-thumb{width:6px;height:34px;border:0;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #2a0a14}
+#tip{position:absolute;bottom:46px;width:204px;background:#2a0a14;border:2px solid #fff;border-radius:8px;overflow:hidden;pointer-events:none;font-size:15px;line-height:1.35;z-index:3}
+#tip div{width:200px;height:112px;background-size:1600px 560px}#tip p{padding:6px 9px}
+.who{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px}.who span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;background:var(--c)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ctl #play{background:var(--gold);color:#2a0a14;border-color:var(--gold);min-width:92px}
+#time{margin-left:auto;font-variant-numeric:tabular-nums}
+#words{background:#ffffff14;border-radius:10px;display:flex;flex-direction:column;contain:size;min-height:100%}
+#words header,#words>div:first-child{padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#list{overflow-y:auto;padding:0 16px 16px;flex:1}
+#list section{padding-top:12px}#list section+section{margin-top:14px;border-top:1px solid #ffffff3d}
+#list span{border-radius:3px}#list span.now{background:var(--gold);color:#2a0a14;box-shadow:0 0 0 3px var(--gold)}
+#list .mini{margin-bottom:8px;font-size:15px}
+#raw{font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:12px 0 0}
+
+/* play buttons */
+.snd{display:inline-flex;align-items:center;gap:10px;position:relative;overflow:hidden;background:var(--ink);color:var(--bg);border:0;padding:8px 18px 8px 14px;text-align:left}
+.snd::before{content:"";flex:none;width:0;height:0;border:8px solid transparent;border-left:13px solid;border-right:0}
+.snd[aria-pressed=true]::before{border:0;width:13px;height:15px;background:linear-gradient(90deg,currentColor 5px,#0000 5px 8px,currentColor 8px)}
+.snd::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,0)*100%);background:var(--gold)}
+.snd:hover{opacity:.88}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* upload */
+#try{background:var(--goldband);--focus:light-dark(#0b5c63,#fff)}#try .note{color:inherit}
+.drop{display:block;border:3px dashed currentColor;border-radius:12px;padding:clamp(24px,4vw,44px) 20px;text-align:center;cursor:pointer}
+.drop.over,.drop:hover{background:#ffffff40}.drop:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop b{display:block;font-size:21px}
+.job{list-style:none;display:grid;gap:10px;font-size:18px}.job li{display:flex;gap:12px;align-items:center;opacity:.65}
+.job li::before{content:"";flex:none;width:18px;height:18px;border:3px solid currentColor;border-radius:50%}
+.job .done,.job .now{opacity:1}.job .done::before{background:currentColor}.job .now{font-weight:800}
+.job .now::before{border-right-color:transparent;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+#msg{font-weight:600;margin-bottom:16px}#msg:empty{display:none}
+#try .go{background:var(--ink);color:var(--bg);border:0;padding:8px 18px;text-decoration:none;display:inline-flex;align-items:center;font-weight:600;min-height:44px;border-radius:8px}
+#try pre{font:16px/1.6 ui-monospace,Consolas,monospace;background:#2a0a14;color:#fff;padding:14px 18px;border-radius:8px;margin:14px 0}
+
+/* problem */
+.say{font-size:clamp(21px,2.3vw,27px);line-height:1.35;margin-bottom:18px}
+.say em{font-style:normal;background:var(--teal);color:#fff;padding:0 .2em;border-radius:4px}
+.say em.n{background:var(--gold);color:#2a0a14}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:36px}
+.compare h3{margin-bottom:10px}
+
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:34px}
+.steps li{border-top:6px solid var(--teal);padding-top:14px;font-size:16px}.steps li.n{border-color:var(--gold)}.steps h3{margin-bottom:4px}
+
+/* chime strip */
+.strip{display:flex;height:74px;border-radius:8px;overflow:hidden;font-weight:600;line-height:1.2}
+.strip span{display:grid;place-items:center;text-align:center;padding:6px}
+.chap{list-style:none;border-top:1px solid var(--line)}
+.chap li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.chap b{font-variant-numeric:tabular-nums}
+.ghost{background:none;border:2px solid currentColor;padding:6px 14px}
+dl.meta{margin-top:20px;display:grid;gap:12px}dl.meta dt{font-weight:800}
+
+/* symbols */
+#symbols{background:var(--goldband)}#symbols .note{color:inherit}
+.sym{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:14px 28px;padding:20px 0;border-top:2px solid currentColor}
+.sym:first-of-type{margin-top:30px}.sym h3{font-size:20px}
+.sym p{font-size:16px;margin-top:10px}.sym p b{display:block}
+.sym mark{background:#a3123b;color:#fff;padding:0 .2em;border-radius:3px}
+.bars{display:grid;gap:8px;margin-top:22px}
+.bars div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;align-items:center}
+.bars i{display:flex;align-items:center;font-style:normal;font-weight:800;gap:10px}
+.bars i::before{content:"";height:24px;width:calc(var(--w)*85%);background:currentColor;border-radius:3px}
+
+/* numbers, changes, ask, voices */
+.sheet{font-size:19px;line-height:1.6;border:2px solid var(--line);border-radius:10px;padding:22px}
+.sheet del{color:var(--bad);text-decoration-thickness:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.pair img{border-radius:8px;border:1px solid var(--line);width:100%}.pair figcaption{margin-top:8px}
+#ask{background:var(--tealband);color:#fff;--ink:#fff;--bg:#07343a;--soft:#cfe9ea;--focus:var(--gold)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:32px}
+.qa>div{border-top:2px solid #ffffff55;padding-top:16px}.qa p{margin:8px 0 14px}.qa h3{font-size:21px}
+blockquote{margin:0 0 8px;font-size:clamp(20px,2.1vw,25px);line-height:1.4}
+.wm{display:grid;gap:14px;margin-top:8px}.wm div{position:relative;height:26px;background:color-mix(in srgb,var(--teal) 35%,var(--bg));border-radius:4px;overflow:hidden}
+.wm i{position:absolute;top:0;bottom:0;background:var(--gold)}
+hr{border:0;border-top:1px solid var(--line);margin:0 max(16px,calc((100vw - 1200px)/2),4vw)}
+
+/* results */
+#results,footer{background:var(--rose);color:#fff;--focus:var(--gold);--soft:#f0d3db;--line:#ffffff40}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:34px 0 40px}
+.big b{display:block;font-size:clamp(40px,5.4vw,68px);line-height:1;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+footer{border-top:1px solid #ffffff40;font-size:15px}footer p+p{margin-top:8px}
+.lim{padding-left:1.1em}.lim li+li{margin-top:8px}
+
+@media(max-width:940px){.grid,.two,.two.even,.intro{grid-template-columns:minmax(0,1fr)}#words{contain:none;min-height:0}#list{max-height:340px}.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-top:0;border-left:6px solid var(--teal);padding:0 0 0 14px}.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){header{flex-wrap:wrap;position:static}nav{margin:0 -8px;width:100%}html{scroll-padding-top:12px}
+ .pop{position:static;visibility:visible;animation:none!important;border-width:2px 0 0;border-radius:0;min-height:8.6em;box-shadow:none}.pop:not(.on){border-color:var(--teal)}.pop:not(.on) b{color:#8fdadd}
+ .compare,.sym,.qa,.pair{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .stack thead{position:absolute;left:-9999px}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:800}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#watch">Skip to the demo</a>
+<header><strong>Visual Narrator</strong>
+<nav aria-label="Sections"><a href="#watch">Watch</a><a href="#try">Try yours</a><a href="#chime">Chime</a><a href="#chapters">Chapters</a><a href="#symbols">Symbols</a><a href="#numbers">Numbers</a><a href="#ask">Questions</a><a href="#voices">Voices</a><a href="#results">Results</a></nav></header>
+
+<main>
+<section class="band" id="watch" aria-labelledby="h">
+ <div class="intro"><h1 id="h">Lecture graphs, described out loud</h1>
+ <p>When a teacher says “this graph” and moves on, Visual Narrator pauses the video and tells a blind student what the graph shows.</p></div>
+ <div class="pick" id="pick" role="group" aria-label="Choose a lecture"></div>
+ <div class="grid">
+  <div>
+   <div id="stage"><video id="v" playsinline preload="metadata" aria-label="Narrated lecture video"></video>
+    <!-- not an aria-live region: the narrator already says these words aloud -->
+    <div class="pop" id="pop"><b id="label"></b><span id="say"></span></div></div>
+   <div id="track"><div id="bar"></div><input type="range" id="seek" min="0" step="0.1" value="0" aria-label="Position in the video"><div id="tip" hidden><div></div><p></p></div></div>
+   <div class="who"><span style="--c:var(--gold)">AI narrator speaking, video frozen</span><span style="--c:var(--teal)">Teacher speaking</span></div>
+   <div class="ctl"><button id="play">Play</button><button id="next">Next description</button><button id="popb" aria-pressed="true">Popup: on</button><button id="full">Full screen</button><span id="time"></span></div>
+  </div>
+  <div id="words"><div><h2 style="font-size:20px;letter-spacing:0">Descriptions</h2><button class="mini" id="copy">Copy VTT file</button></div>
+   <div id="list" tabindex="0" role="region" aria-label="Every description in this video"></div></div>
+ </div>
+</section>
+
+<section class="band two" id="try">
+ <div><h2>Try it with your own video</h2><p class="lead">Upload a lecture clip with a graph on screen. You get it back with spoken descriptions, the popup and a captioned MP4 to download.</p>
+ <p class="note">The first 90 seconds are used. English works best. The clip’s sound and still pictures go to Gemini and Gradium, and each new video uses credits from the keys on this computer.</p></div>
+ <div>
+  <p id="msg" role="status"></p>
+  <label class="drop" id="drop" hidden><input type="file" id="file" accept="video/*"><b>Choose a video</b>or drop it here. Up to 300 MB.</label>
+  <ol class="job" id="job" hidden></ol>
+  <div class="row" id="after" hidden><button class="go" id="see">Watch your video</button><a class="go" id="dl" download="narrated.mp4">Download MP4</a><button class="ghost" id="again">Try another</button></div>
+  <div id="offline"><h3>Uploads need the local server</h3><p style="margin-top:8px">This page is open without it, so only the examples work. In the project folder, run:</p><pre>python ui/server.py</pre><p>Then open <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a>.</p></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-problem">
+ <h2 id="h-problem">What a blind student hears, before and after</h2>
+ <div class="compare">
+  <div><h3>The original lecture</h3><p class="say">“…the single most important model of economics, represented in <em>this graph</em>, and you can understand it just by the concept of opportunity cost.”</p><button class="snd" data-a="without">Play the original, 10 seconds</button></div>
+  <div><h3>With Visual Narrator</h3><p class="say">“This diagram illustrates market equilibrium, where supplier willingness to sell matches consumer willingness to buy. <em class="n">It is a supply and demand graph</em>…”</p><button class="snd" data-a="with">Play the narrated version, 13 seconds</button></div>
+ </div>
+ <ol class="steps">
+  <li><h3>Listen</h3>Gradium speech-to-text writes the transcript and finds the pauses.</li>
+  <li><h3>Look</h3>A pixel comparison finds each new or changed picture.</li>
+  <li class="n"><h3>Describe</h3>Gemini reads the graph and writes the description.</li>
+  <li class="n"><h3>Check</h3>A number guard removes any figure that isn’t on the slide or said by the teacher.</li>
+  <li class="n"><h3>Speak</h3>Gradium reads it aloud, then speech-to-text listens back for mistakes.</li>
+ </ol>
+</section>
+<hr>
+
+<section class="band two" id="chime">
+ <div><h2>A chime says who is talking</h2><p class="lead">You can’t see that the video has frozen. A soft two-note chime plays before every description, so a listener knows the teacher has stopped and the narrator is starting.</p></div>
+ <div><div class="strip" role="img" aria-label="The teacher speaks, then a 0.34 second chime, then the narrator"><span style="background:#0b5259;color:#fff;flex:5">Teacher</span><span style="background:#6d0f2b;color:#fff;flex:3">Chime<br>0.34 s</span><span style="background:var(--gold);color:#2a0a14;flex:8">Narrator</span></div>
+ <div class="row"><button class="snd" data-a="with">Hear it in the lecture</button><button class="snd" data-a="chime">Chime only</button></div></div>
+</section>
+<hr>
+
+<section class="band two" id="chapters">
+ <div><h2>One video file that carries its own descriptions</h2><p class="lead">The exported MP4 has a chapter for each graph, so a student can jump straight to it instead of searching through the lecture. The descriptions also travel inside the file as text.</p></div>
+ <div><ol class="chap"><li><b>0:00</b><span>Introduction</span><button class="ghost" data-go="0" aria-label="Play the introduction">Play</button></li><li><b>1:31</b><span>Graph: Figure 1-1: Market for Roses</span><button class="ghost" data-go="91.27" aria-label="Play the Market for Roses graph description">Play</button></li></ol>
+ <dl class="meta"><div><dt>Text track</dt><dd>Both descriptions, with start and end times.</dd></div><div><dt>AI disclosure, stored in the file</dt><dd>“Graph descriptions are written by an AI vision model (Gemini) and spoken by an AI voice (Gradium).”</dd></div></dl></div>
+</section>
+
+<section class="band" id="symbols">
+ <h2>Symbols are read as words</h2>
+ <p class="lead">Sent as they are, symbols like kΩ and θ can come out wrong. A custom Gradium pronunciation dictionary with 12 rules fixes most of them. The text under each button is what speech-to-text heard.</p>
+ <div id="syms"></div>
+ <h3 style="margin-top:36px">Words heard wrong, average of the four sentences</h3>
+ <div class="bars" id="bars"></div>
+ <p class="note">A small test: four sentences, one run each, scored by speech-to-text, with rules written for these same symbols. <code>speakable()</code> is our own step that rewrites symbols before sending them.</p>
+</section>
+
+<section class="band two even" id="numbers">
+ <div><h2>It never says a number it can’t back up</h2><p class="lead">Every spoken number must be printed on the slide or said by the teacher. If it isn’t, the whole sentence is dropped. The finished audio is then transcribed again and compared with an answer key.</p>
+ <p class="note">In this example the guard was too strict. It read the line names S2 and S1 as unsupported numbers, which cost one fact in our score. The rule now treats them as names. Neither scored lecture contained an invented number.</p></div>
+ <p class="sheet">The title updates to Market for Wheat: after a frost. <del>The supply curve shifts up and to the left, shown as a new red line labeled S2.</del> <del>The original gold line fades to S1.</del> The new intersection black dot shows the price rises to 3 dollars and quantity falls to 400.</p>
+</section>
+<hr>
+
+<section class="band" id="changes">
+ <h2>When a graph moves, it describes only what moved</h2>
+ <p class="lead">The second slide gets a 10-second update, not the full 38-second description again.</p>
+ <div class="pair"><figure><img src="media/wheat-before.jpg" alt="Market for Wheat graph. Supply and demand cross at a price of 2 dollars and a quantity of 600." loading="lazy"><figcaption>Before: 2 dollars, 600 units</figcaption></figure>
+ <figure><img src="media/wheat-after.jpg" alt="Market for Wheat after a frost. A new red supply line crosses demand at a price of 3 dollars and a quantity of 400." loading="lazy"><figcaption>After a frost: 3 dollars, 400 units</figcaption></figure></div>
+ <div class="row"><button class="snd" data-a="change">Play the update</button></div>
+</section>
+
+<section class="band" id="ask">
+ <h2>Students can ask about the graph</h2>
+ <p class="lead">Gradium turns the spoken question into text, the answer comes from the graph and the teacher’s words, and the narrator says it aloud. If the graph can’t answer, it says so. These are recorded examples.</p>
+ <div class="qa" id="qa"></div>
+</section>
+
+<section class="band two" id="voices">
+ <div><h2>A narrator designed for the job</h2><p class="lead">Both voices were made with Gradium voice design from a written description. The tool picks the one that matches the teacher’s voice, male or female.</p></div>
+ <div><blockquote>“A calm, clear narrator, 30 to 45, neutral English accent, steady medium pace, warm but precise, like an audio describer reading for a blind student.”</blockquote>
+ <div class="row"><button class="snd" data-a="voice-male">Male narrator</button><button class="snd" data-a="voice-female">Female narrator</button></div></div>
+</section>
+<hr>
+
+<section class="band two" id="marker">
+ <div><h2>The AI voice can be identified</h2><p class="lead">Gradium marks the audio it makes. After export, its detector still found the marker in both descriptions, and did not flag the teacher’s original recording.</p></div>
+ <div class="wm"><span>Where the narrator speaks</span><div id="wm1" role="img" aria-label="0 to 18 seconds and 91 to 130 seconds"></div><span>Where the detector found the marker</span><div id="wm2" role="img" aria-label="0 to 20 seconds and 90 to 130 seconds"></div><p class="note" style="margin:0">Roses lecture, 2 min 27 s. The detector reported confidence 1.00.</p></div>
+</section>
+
+<section class="band" id="results">
+ <h2>Measured on two lectures</h2>
+ <div class="big"><div><b>18/19</b>graph facts heard correctly in the final audio</div><div><b>0</b>invented numbers</div><div><b>4/4</b>student questions answered correctly</div><div><b>0 s</b>of narration over the teacher</div></div>
+ <table class="stack"><thead><tr><th>Lecture</th><th>Graphs described</th><th>Facts heard</th><th>Original length</th><th>Narrated length</th></tr></thead>
+ <tbody><tr><td data-l="Lecture">Market for Roses, a real MIT lecture</td><td data-l="Graphs described">1</td><td data-l="Facts heard">7 of 7</td><td data-l="Original length">1 min 30 s</td><td data-l="Narrated length">2 min 27 s</td></tr>
+ <tr><td data-l="Lecture">Market for Wheat, made by us so every number is known</td><td data-l="Graphs described">2</td><td data-l="Facts heard">11 of 12</td><td data-l="Original length">33 s</td><td data-l="Narrated length">1 min 26 s</td></tr></tbody></table>
+ <div class="two even" style="margin-top:44px"><div><h3>Also tested</h3><p style="margin-top:8px">Telling speech-to-text which lecture words to expect raised correct keywords from 24 to 25 of 27, but also added one wrong keyword. We count that as no clear gain.</p></div>
+ <div><h3>Limits today</h3><ul class="lim" style="margin-top:8px"><li>English only, and tested on two short lectures.</li><li>Pausing makes the video longer.</li><li>Accuracy depends on the vision model. The guard can remove a wrong number but can’t add a missing fact.</li></ul></div></div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:32px">
+ <p>Roses lecture: <a href="https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/">MIT OpenCourseWare 14.01 Principles of Microeconomics, Fall 2023</a>, Lecture 1, Prof. Jonathan Gruber. Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shortened, with AI narration added. MIT has not endorsed this project.</p>
+ <p>Wheat lecture: our own, with an AI teacher voice. Built for the Gradium and TensorTonic Voice Challenge.</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+// cue = [start, end, [[sentence start inside the cue, sentence], ...]]. Starts come from speech-to-text, except the two intros, which are estimated.
+const CLIPS={
+ roses:{name:'Roses: real MIT lecture',src:'media/roses.mp4',sheet:'media/roses-sheet.jpg',poster:'media/roses-graph.jpg',len:147.4,step:4,cues:[
+  [0,18.42,'Introduction',[[0,"This clip is from the first lecture of MIT's Principles of Microeconomics."],[4.3,"The teacher uses a market for roses to explain supply and demand, and shows how opportunity cost leads to the equilibrium, where buyers and sellers agree on a price."],[13.9,"An AI narrator will describe the graph when the lecture pauses."]]],
+  [91.27,130.17,'Graph: Market for Roses',[[0,"This diagram illustrates market equilibrium, where supplier willingness to sell matches consumer willingness to buy."],[6.66,"It is a supply and demand graph with quantity on the horizontal axis from zero to 1000 roses, and price on the vertical axis from zero to 4 dollars."],[16.18,"An upward-sloping yellow supply curve rises from lower left to upper right."],[20.82,"A downward-sloping teal demand curve falls from upper left to lower right."],[25.14,"A black dot and red arrow mark their intersection point, highlighted by lines extending to 3 dollars on the price axis and 600 on the quantity axis."],[34.18,"At this equilibrium, buyers and sellers agree on price and quantity."]]]]},
+ wheat:{name:'Wheat: the graph changes',src:'media/wheat.mp4',sheet:'media/wheat-sheet.jpg',poster:'media/wheat-before.jpg',len:86,step:4,cues:[
+  [0,5.36,'Introduction',[[0,"This lecture includes audio descriptions of graphs, read by an AI narrator."]]],
+  [8.01,45.61,'Graph: Market for Wheat',[[0,"This supply and demand diagram illustrates market equilibrium for wheat."],[4.16,"The horizontal axis shows Quantity from 0 to 1000, and the vertical axis shows Price in dollars from 0 to 5."],[12.08,"A teal demand line labeled D starts at the top left of the vertical axis and slopes downward to the bottom right, showing buyers want less at higher prices."],[21.52,"A gold supply line labeled S starts at the bottom left origin and slopes upward to the right, showing producers supply more at higher prices."],[30.16,"A black dot marks their intersection, connected by dashed lines to a price of 2 dollars and a quantity of 600."]]],
+  [61.76,71.84,'What changed: after a frost',[[0,"The title updates to Market for Wheat: after a frost."],[3.12,"The new intersection black dot shows the price rises to 3 dollars and quantity falls to 400."]]]]}};
+const v=$('v'), seek=$('seek'), tip=$('tip');
+let clip, last='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);   // uploaded titles and AI text are not trusted as HTML
+const cueAt=t=>CLIPS[clip].cues.findIndex(c=>t>=c[0]&&t<c[1]);
+const stamp=s=>`00:${String(Math.floor(s/60)).padStart(2,'0')}:${(s%60).toFixed(3).padStart(6,'0')}`;
+const vtt=()=>'WEBVTT\n\n'+CLIPS[clip].cues.map((c,i)=>`${i+1}\n${stamp(c[0])} --> ${stamp(c[1])}\n${c[3].map(s=>s[1]).join(' ')}\n`).join('\n');
+
+function load(id,at=0,play=false){
+ const same=clip===id; clip=id;
+ if(!same){
+  const C=CLIPS[id]; v.src=C.src; v.poster=C.poster||''; seek.max=C.len; last='';
+  $('bar').innerHTML=CLIPS[id].cues.map(c=>`<i style="left:${c[0]/CLIPS[id].len*100}%;width:${(c[1]-c[0])/CLIPS[id].len*100}%"></i>`).join('');
+  $('list').innerHTML=CLIPS[id].cues.map((c,i)=>`<section><h3>${esc(c[2])}</h3><button class="mini" data-at="${c[0]}" aria-label="Play from ${clock(c[0])}, ${esc(c[2])}">${clock(c[0])} to ${clock(c[1])}</button><p>${c[3].map((s,k)=>`<span id="s${i}-${k}">${esc(s[1])}</span>`).join(' ')}</p></section>`).join('')+`<section><details><summary>Show the raw VTT file</summary><pre id="raw"></pre></details></section>`;
+  $('raw').textContent=vtt();
+  $('list').scrollTop=0;
+  for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.id===id);
+ }
+ const go=()=>{v.currentTime=at;tick()};
+ v.readyState?go():(v.addEventListener('loadedmetadata',go,{once:true}),tick());
+ if(play){hush();v.play().catch(()=>{})}
+}
+function tick(){
+ const t=v.currentTime, i=cueAt(t), c=CLIPS[clip].cues[i];
+ const k=c?c[3].findLastIndex(s=>t-c[0]>=s[0]):-1, id=c?`s${i}-${k}`:'';
+ seek.value=t; seek.setAttribute('aria-valuetext',`${clock(t)} of ${clock(CLIPS[clip].len)}, ${c?c[2]:'teacher speaking'}`);
+ $('time').textContent=`${clock(t)} / ${clock(CLIPS[clip].len)}`;
+ const idle=t===0&&v.paused;                       // before the first play the popup stays out of the way
+ $('pop').classList.toggle('on',!!c&&!idle);
+ $('label').textContent=idle?'Ready':c?'AI narrator':'Teacher speaking';
+ $('say').textContent=idle?'Press Play. The narrator’s words appear here.':c?c[3][k][1]:'The narrator is waiting for a pause.';
+ const now=idle?'':id; if(now===last)return;
+ if(last)$(last)?.classList.remove('now');
+ if(now){const e=$(now),L=$('list');e.classList.add('now');const d=e.getBoundingClientRect().top-L.getBoundingClientRect().top;if(d<0||d>L.clientHeight-90)L.scrollTop+=d-60}
+ last=now;
+}
+const picks=()=>{$('pick').innerHTML=Object.entries(CLIPS).map(([id,c])=>`<button data-id="${id}" aria-pressed="${id===clip}">${esc(c.name)}</button>`).join('')};
+picks();
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.id!==clip){v.pause();load(b.dataset.id)}};
+const toggle=()=>{if(v.paused){hush();v.play().catch(()=>{$('time').textContent='This video can’t play here'})}else v.pause()};
+$('play').onclick=v.onclick=toggle;
+v.onplay=v.onpause=()=>{$('play').textContent=v.paused?'Play':'Pause';tick()};
+v.ontimeupdate=v.onseeked=tick;
+v.onerror=()=>{$('time').textContent='The video didn’t load. Keep the media folder next to this page.'};
+seek.oninput=()=>{v.currentTime=+seek.value;tick()};
+$('next').onclick=()=>{const c=CLIPS[clip].cues;load(clip,(c.find(x=>x[0]>v.currentTime+.5)||c[0])[0],true)};
+$('list').onclick=e=>{const b=e.target.closest('[data-at]');if(b)load(clip,+b.dataset.at,true)};
+$('popb').onclick=()=>{const off=$('stage').classList.toggle('off');$('popb').textContent=`Popup: ${off?'off':'on'}`;$('popb').setAttribute('aria-pressed',!off)};
+if(document.fullscreenEnabled)$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen().catch(()=>{});else $('full').hidden=true;
+$('copy').onclick=async()=>{let m='Copied';try{await navigator.clipboard.writeText(vtt())}catch{m='Couldn’t copy';document.querySelector('#list details').open=true}$('copy').textContent=m;setTimeout(()=>$('copy').textContent='Copy VTT file',1800)};
+// hover preview: one thumbnail every `step` seconds, 8 per row
+$('track').onpointermove=e=>{if(e.pointerType==='touch')return;const r=$('track').getBoundingClientRect(),x=Math.min(Math.max(e.clientX-r.left,0),r.width),t=Math.min(x/r.width*CLIPS[clip].len,CLIPS[clip].len-.1),n=Math.floor(t/CLIPS[clip].step),c=CLIPS[clip].cues[cueAt(t)];
+ tip.hidden=false;tip.style.left=Math.min(Math.max(x-102,0),r.width-204)+'px';tip.firstChild.style.background=`url(${CLIPS[clip].sheet}) ${-(n%8)*200}px ${-Math.floor(n/8)*112}px/1600px 560px`;tip.lastChild.textContent=`${clock(t)}  ${c?c[2]:'Teacher speaking'}`};
+$('track').onpointerleave=()=>tip.hidden=true;
+
+// example sounds: one at a time, and never over the video
+const A=new Audio(); let on=null;
+function hush(){A.pause();if(on){on.setAttribute('aria-pressed','false');on.style.setProperty('--p',0)}on=null}
+A.ontimeupdate=()=>on?.style.setProperty('--p',A.currentTime/A.duration||0);
+A.onended=hush;
+const snd=(a,t)=>`<button class="snd" data-a="${a}">${t}</button>`;
+$('syms').innerHTML=[
+ ['The resistance is 4.7 kΩ and the signal takes 25 μs.','units','…4.7 <mark>kilowatts</mark>, and the signal takes 25 <mark>micrometers</mark>.','…4.7 <mark>kilohomes</mark>, and the signal takes 25 microseconds.'],
+ ['The angle θ is 45° and π is about 3.14.','greek','The <mark>anglethat</mark> is 45 degrees and <mark>pH</mark> is about 3.14.','The angle theta is 45 degrees, and pi is about 3.14.'],
+ ['The delay was 10^-3 s.','minus','The delay was 10 to the <mark>power of</mark> three seconds.','The delay was 10 to the minus three seconds.'],
+ ['The error is ±0.5 °C.','plusminus','The error is plus or minus 0.5 degrees Celsius.','The error is plus or minus 0.5 degrees Celsius.']
+].map(r=>`<div class="sym"><h3>${r[0]}</h3><div>${snd(`say-${r[1]}-raw`,'Without dictionary')}<p>${r[2]}</p></div><div>${snd(`say-${r[1]}-dict`,'With dictionary')}<p>${r[3]}</p></div></div>`).join('');
+$('bars').innerHTML=[['Symbols sent as they are',15],['Gradium rewrite rules',9],['Dictionary and rewrite rules',5],['Dictionary',2],['Our speakable() step',2]].map(b=>`<div><span>${b[0]}</span><i style="--w:${b[1]/15}">${b[1]}%</i></div>`).join('');
+$('qa').innerHTML=[
+ ['Where do the two curves cross?','The two curves cross at the equilibrium point in the center of the grid. This intersection occurs at a price of 3 dollars and a quantity of 600 roses.'],
+ ['Which way does the demand curve slope?','The demand curve starts at the upper left and slopes downward to the lower right.'],
+ ['What is on the horizontal axis?','The horizontal axis shows the number of roses, with a range from 0 to 1000.'],
+ ['How many roses were sold last year?','The graph and the teacher do not state how many roses were sold last year. The graph shows an equilibrium quantity of 600 roses at a price of 3 dollars.']
+].map((q,i)=>`<div><h3>${q[0]}</h3><p>${q[1]}</p>${snd(`ask-${i+1}`,'Play question and answer')}</div>`).join('');
+for(const [id,s] of [['wm1',[[0,18.42],[91.27,130.17]]],['wm2',[[0,20],[90,130]]]])$(id).innerHTML=s.map(c=>`<i style="left:${c[0]/1.473}%;width:${(c[1]-c[0])/1.473}%"></i>`).join('');
+for(const b of document.querySelectorAll('.snd')){b.setAttribute('aria-pressed','false');b.onclick=()=>{if(on===b)return hush();hush();v.pause();on=b;b.setAttribute('aria-pressed','true');A.src=`media/${b.dataset.a}.mp3`;A.play().catch(e=>{if(e.name!=='AbortError'){hush();b.textContent='Sound didn’t load'}})}}
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{$('watch').scrollIntoView();load('roses',+b.dataset.go,true)};
+load('roses');
+
+// your own video: only when the page comes from ui/server.py
+const STEPS=['Getting the video ready','Listening to the teacher','Finding the graphs','Reading the graphs','Recording the narration','Checking the narration'];
+const view=(...ids)=>{for(const i of ['drop','job','after','offline'])$(i).hidden=!ids.includes(i)};
+const say=t=>{if($('msg').textContent!==t)$('msg').textContent=t};        // role=status: speak a step once, not at every check
+const api=async(u,o)=>{const q=await fetch(u,o),d=await q.json().catch(()=>({}));if(!q.ok)throw Error(d.error||'The upload didn’t work. Try again.');return d};
+function show(j,fresh){
+ if(j.state==='running'){view('job');say(`Step ${j.step+1} of ${STEPS.length}: ${STEPS[j.step]}. This usually takes a few minutes.`);
+  $('job').innerHTML=STEPS.map((t,i)=>`<li class="${i<j.step?'done':i===j.step?'now':''}">${t}</li>`).join('');return setTimeout(()=>poll(j.id),1500)}
+ if(j.state==='failed'){view('drop');say(fresh?j.error:'');return}
+ if(j.state==='done'){const base=`/jobs/${j.id}/`,c=j.clip,g=c.cues.length-1;
+  CLIPS.yours={...c,name:`Yours: ${c.name}`,src:base+'narrated.mp4',sheet:base+'sheet.jpg'};
+  if(clip==='yours')load('roses');                    // the old upload was on screen
+  picks();$('dl').href=base+'narrated.mp4';view('after');
+  say(`“${c.name}” is ready with ${g} graph description${g===1?'':'s'}. `+(c.missing.length?`Speech-to-text did not hear these numbers clearly: ${c.missing.join(', ')}.`:'Speech-to-text heard every number correctly.'));return}
+ view('drop');
+}
+async function poll(id){try{show(await api(`/api/jobs/${id}`),true)}catch{say('The local server stopped. Start it again, then reload this page.');view()}}
+async function send(f){
+ if(!f)return;
+ view();say('Uploading…');const d=new FormData();d.append('video',f);
+ try{show(await api('/api/jobs',{method:'POST',body:d}),true)}catch(e){view('drop');say(e.message==='Failed to fetch'?'The upload didn’t reach the local server. Check that it is running.':e.message)}
+ $('file').value='';
+}
+$('file').onchange=e=>send(e.target.files[0]);
+for(const t of ['dragover','dragleave','drop'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('over',t==='dragover');if(t==='drop')send(e.dataTransfer.files[0])});
+$('see').onclick=()=>{$('watch').scrollIntoView();load('yours',0,true)};
+$('again').onclick=()=>{view('drop');say('');$('file').focus()};
+if(location.protocol==='http:')api('/api/jobs').then(j=>show(j,j.state==='running'),()=>{});
+}
+</script>
+</body>
+</html>

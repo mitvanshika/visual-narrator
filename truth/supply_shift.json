@@ -1,0 +1,88 @@
+{
+  "source": "Synthetic test lecture made in this notebook",
+  "licence": "own work",
+  "moments": [
+    {
+      "at_s": 0,
+      "what": "Market for Wheat (before)",
+      "printed_numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "facts": {
+        "names it supply and demand": [
+          "supply",
+          "demand"
+        ],
+        "price on the vertical axis": [
+          "price",
+          "vertical"
+        ],
+        "quantity on the horizontal axis": [
+          "quantity",
+          "horizontal"
+        ],
+        "demand slopes down": [
+          "demand",
+          "down"
+        ],
+        "supply slopes up": [
+          "supply",
+          "up"
+        ],
+        "equilibrium price 2 dollars": [
+          "2 dollars"
+        ],
+        "equilibrium quantity 600": [
+          "600"
+        ]
+      }
+    },
+    {
+      "at_s": 16,
+      "what": "Market for Wheat: after a frost (supply shifts left)",
+      "printed_numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "facts": {
+        "supply shifts left": [
+          "supply",
+          "left"
+        ],
+        "price rises": [
+          "price",
+          "rise"
+        ],
+        "quantity falls": [
+          "quantity",
+          "fall"
+        ],
+        "new equilibrium price 3 dollars": [
+          "3 dollars"
+        ],
+        "new equilibrium quantity 400": [
+          "400"
+        ]
+      }
+    }
+  ]
+}

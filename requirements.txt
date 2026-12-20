@@ -1,0 +1,13 @@
+Flask==3.0.3
+google-genai==2.33.0
+gradium==0.6.5
+imageio-ffmpeg==0.8.1
+ipython==8.39.0
+jiwer==4.0.0
+matplotlib==3.9.1.post1
+nest-asyncio==1.6.0
+num2words==0.5.14
+numpy==2.2.6
+opencv-python-headless==5.1.0.95
+python-dotenv==1.2.3
+requests==2.33.0

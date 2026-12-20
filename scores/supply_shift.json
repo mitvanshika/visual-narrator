@@ -1,0 +1,26 @@
+[
+  {
+    "truth_at": 0,
+    "narrated_at": 0,
+    "what": "Market for Wheat (before)",
+    "detected": true,
+    "gemini_facts": "7/7",
+    "gemini_invented": [],
+    "guarded_facts": "7/7",
+    "guarded_invented": [],
+    "heard_facts": "7/7",
+    "heard_invented": []
+  },
+  {
+    "truth_at": 16,
+    "narrated_at": 16,
+    "what": "Market for Wheat: after a frost (supply shifts left)",
+    "detected": true,
+    "gemini_facts": "5/5",
+    "gemini_invented": [],
+    "guarded_facts": "4/5",
+    "guarded_invented": [],
+    "heard_facts": "4/5",
+    "heard_invented": []
+  }
+]
