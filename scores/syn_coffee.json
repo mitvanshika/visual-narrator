@@ -1,0 +1,34 @@
+[
+  {
+    "truth_at": 10,
+    "narrated_at": 10,
+    "what": "Figure 2: Market for Coffee",
+    "detected": true,
+    "judged_by": "gemini-3.1-flash-lite",
+    "gemini_facts": "7/7",
+    "gemini_wrong": [],
+    "gemini_invented": [],
+    "guarded_facts": "7/7",
+    "guarded_wrong": [],
+    "guarded_invented": [],
+    "heard_facts": "7/7",
+    "heard_wrong": [],
+    "heard_invented": []
+  },
+  {
+    "truth_at": 22,
+    "narrated_at": 23,
+    "what": "Figure 3: Supply Increases",
+    "detected": true,
+    "judged_by": "gemini-3.1-flash-lite",
+    "gemini_facts": "6/6",
+    "gemini_wrong": [],
+    "gemini_invented": [],
+    "guarded_facts": "6/6",
+    "guarded_wrong": [],
+    "guarded_invented": [],
+    "heard_facts": "6/6",
+    "heard_wrong": [],
+    "heard_invented": []
+  }
+]

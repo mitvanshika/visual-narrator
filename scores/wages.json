@@ -1,0 +1,18 @@
+[
+  {
+    "truth_at": 33,
+    "narrated_at": 33,
+    "what": "Change in real weekly wages of US-born workers by group, 1990-2006 (3D bar chart)",
+    "detected": true,
+    "judged_by": "gemini-3.5-flash-lite",
+    "gemini_facts": "6/6",
+    "gemini_wrong": [],
+    "gemini_invented": [],
+    "guarded_facts": "6/6",
+    "guarded_wrong": [],
+    "guarded_invented": [],
+    "heard_facts": "6/6",
+    "heard_wrong": [],
+    "heard_invented": []
+  }
+]

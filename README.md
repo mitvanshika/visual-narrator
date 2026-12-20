@@ -5,7 +5,7 @@ Built for the Gradium × TensorTonic Voice Challenge.
 
 Lecturers say *"as you can see from this graph…"* and never say what the graph shows. A blind student hears nothing during the most important part of the lesson. Screen readers cannot see inside a video, and human audio description is expensive and almost never made for lecture videos.
 
-Visual Narrator watches a lecture, finds the moments that depend on a graph, **pauses the video and explains the graph aloud** in a Gradium narrator voice, then lets the student **ask follow-up questions by voice**.
+Visual Narrator watches a lecture, finds the moments that depend on a graph, **pauses the video and explains the graph aloud** in a Gradium narrator voice, then **answers spoken follow-up questions** about it.
 
 ### Lectures used
 | Clip | Source | Part used |
@@ -16,46 +16,45 @@ Visual Narrator watches a lecture, finds the moments that depend on a graph, **p
 
 MIT OpenCourseWare content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-MIT OpenCourseWare content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-
 ## Demo
+
+[![Slide titled Market for Roses: a supply and a demand curve crossing at 3 dollars and 600 roses](ui/media/roses-graph.jpg)](demo/roses.mp4)
 
 Click a clip to open or download it.
 
 | Narrated clip | Lecture | Length |
 |---|---|---|
-| [`roses`](demo/roses.mp4) | MIT 14.01, Lecture 1 (Jonathan Gruber): supply and demand for roses | 2:27 |
-| [`wages`](demo/wages.mp4) | MIT 14.310x, Lecture 23 (Esther Duflo): a hard-to-read 3D bar chart of wage changes | 2:23 |
-| [`supply_shift`](demo/supply_shift.mp4) | Synthetic: market for wheat, supply shifts left after a frost | 1:34 |
-| [`syn_coffee`](demo/syn_coffee.mp4) | Synthetic: market for coffee, supply shifts right | 1:58 |
+| [`roses`](demo/roses.mp4) | MIT 14.01, Lecture 1 (Jonathan Gruber): supply and demand for roses | 2:26 |
+| [`wages`](demo/wages.mp4) | MIT 14.310x, Lecture 23 (Esther Duflo): a hard-to-read 3D bar chart of wage changes | 2:32 |
+| [`supply_shift`](demo/supply_shift.mp4) | Synthetic: market for wheat, supply shifts left after a frost. The second description covers only the change | 1:32 |
+| [`syn_coffee`](demo/syn_coffee.mp4) | Synthetic: market for coffee, supply shifts right after a great harvest | 1:44 |
 
-Listen for: the teacher → the video freezes on the graph → a soft two-note chime → the AI narrator describes the graph → the lecture continues.
-
-All narrated clips are in [`demo/`](demo/).
+Listen for: a short AI introduction → the teacher → the video freezes on the graph → a soft two-note chime → the AI narrator describes the graph → the lecture continues.
 
 ## What makes it different
 
 | | |
 |---|---|
-| **Never invents a number** | Every spoken number must be printed on the slide or said by the teacher; a number guard removes anything else. Scored against exact answer keys. |
-| **Never talks over the teacher** | Pause mode (extended audio description, WCAG 1.2.7): the video freezes at a real pause while the narrator speaks. |
+| **Guards every number** | A number guard drops any sentence with a number that the vision model did not read off the slide and the teacher did not say. Four clips are scored against answer keys. |
+| **Never talks over the teacher** | Pause mode (extended audio description, WCAG 1.2.7): the video freezes while the narrator speaks, at a pause in the teacher's speech when there is one. |
 | **A chime marks the narrator** | A soft two-note chime before every description, so a blind listener always knows the AI narrator, not the teacher, is speaking. |
 | **Describes only what changed** | When a curve moves (a supply shift), it narrates the change, not the whole graph again. |
-| **Checks its own voice** | Every narration goes back through Gradium speech-to-text to confirm the numbers were spoken correctly. |
-| **Talks back** | Recorded student question → Gradium STT → answer from the graph → Gradium TTS. It says so when the graph cannot answer. |
-| **A designed narrator** | Two narrator voices created with Gradium voice design; the narrator matches the teacher's gender. |
+| **Checks its own voice** | Descriptions go back through Gradium speech-to-text to check that the numbers were spoken correctly. The upload app checks every description; the notebook checks the first graph and every scored one. |
+| **Talks back** | Student question (typed in the notebook, voiced by Gradium) → Gradium STT → answer from the graph → Gradium TTS. It says so when the graph cannot answer. |
+| **A designed narrator** | Two narrator voices created with Gradium voice design; the narrator is matched to the teacher's voice, male or female. |
 | **An accessible video file** | The output MP4 has a chapter per graph, the descriptions as a text track for screen readers and braille displays, and an AI disclosure in its metadata. |
 
 ## How it works
 
-1. **Load a clip** (cut straight from a lecture's video link with ffmpeg).
+1. **Load a clip** (cut from a lecture's video link or an uploaded file with ffmpeg).
 2. **Transcribe the teacher** with Gradium STT; find cue phrases ("as you can see") and real pauses.
-3. **Find visual moments**: a new picture counts when many pixels change and then hold still for 2 s.
-4. **Read the graph** with Gemini (frame + what the teacher said) → chart type, axes, curves, values with confidence. A changed graph is described as the change only.
-5. **Number guard**: drop any sentence with a number not printed on the slide or said by the teacher.
-6. **Speak** with a Gradium designed voice (numbers and symbols written as words first), then **self-check** with Gradium STT.
-7. **Build the narrated video**: freeze at the next real pause, chime, narrate, resume. Export MP4, WAV, WebVTT descriptions and an accessible MP4 with chapters.
-8. **Talk-back**: recorded student questions answered aloud from the graph's data.
+3. **Find visual moments**: a new picture counts when more than 2% of the pixels change and the picture then holds still for 2 s.
+4. **Read the graph** with Gemini (frame + what the teacher said) → chart type, axes, curves, values with confidence. A changed graph is described as the change only. If a Gemini model is busy or out of quota, the next one is tried (see [Run it](#run-it)).
+5. **Number guard**: drop any sentence with a number that was not read off the slide or said by the teacher.
+6. **Speak** with a Gradium designed voice (every number and symbol is written as words first), then **self-check** with Gradium STT.
+7. **Build the narrated video**: freeze at a pause once the teacher has finished with the graph, chime, narrate, resume. Export MP4, WAV, WebVTT descriptions and an accessible MP4 with chapters.
+8. **Talk-back** (notebook only): student questions answered aloud from the graph's data and the teacher's words. Questions about your own lecture go to the first narrated graph, not to board text.
+9. **Score** (clips with an answer key): a fact judge, which is an AI model, marks each fact of the answer key as stated, wrong or missing. It must quote the narration, and code checks that the quote is really there.
 
 ## Gradium features used
 
@@ -75,12 +74,18 @@ All narrated clips are in [`demo/`](demo/).
 
 | Measure | Result |
 |---|---|
-| Graph moments found | 4 / 4 |
-| Facts spoken correctly (as heard back by STT) | 24 / 26 (92%) |
-| Invented numbers in the final narration | 1 ("1,000" heard back as "ten thousand"; fixed by saying numbers as words, see Finding 2) |
+| Graph moments found | 6 / 6 |
+| Facts spoken correctly (as heard back by STT, marked by the fact judge) | 38 / 38 (`roses` 7/7, `wages` 6/6, `supply_shift` 12/12, `syn_coffee` 13/13) |
+| Invented numbers in the final narration | 0 |
 | Overlap with the teacher's speech | 0 s on every clip |
-| Word error rate of the spoken narration | 0–1 % |
-| Talk-back questions answered correctly | 11 / 13 |
+| Word error rate of the spoken narration | 0–3 % |
+| Talk-back questions answered correctly | 16 / 18 (`roses` 3/4, `wages` 4/4, `supply_shift` 5/5, `syn_coffee` 4/5) |
+
+Because of daily free quotas, this run was read and judged mostly by the small models `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`.
+
+The two talk-back misses: on `roses`, "How many roses were sold last year?" was answered with the graph's equilibrium quantity instead of saying it is not shown. On `syn_coffee`, the answer to "What changed in the new graph?" lost its first sentence to the number guard.
+
+The fact scores for each clip are in [`scores/`](scores/).
 
 ## Findings: where Gradium's voice worked and where it failed
 
@@ -92,17 +97,69 @@ All narrated clips are in [`demo/`](demo/).
 
 ## Run it
 
-The notebook runs on the TensorTonic hosted notebook (or any Jupyter with Python 3.11 and ffmpeg).
+You need a [Gradium](https://gradium.ai) API key and a Gemini API key. The notebook and the app send the lecture's audio and still pictures to both services and use your credits. The pinned packages install on Python 3.10; ffmpeg comes with them.
 
-1. Add `GRADIUM_API_KEY` and `GEMINI_API_KEY` as environment variables (never in code).
-2. In CELL 1, set `CLIP_ID` (`roses`, `wages`, `supply_shift`, `syn_coffee`), or fill in the **TRY IT ON YOUR OWN LECTURE** block with any `.mp4` link and a start time.
-3. Run all. Every Gradium and Gemini result is cached, so re-runs cost almost nothing.
+```
+pip install -r requirements.txt
+```
+
+Copy `.env.example` to `.env` and fill in the keys. Never commit `.env` or put keys in code.
+
+| Variable | Needed | What for |
+|---|---|---|
+| `GRADIUM_API_KEY` | yes | Speech-to-text and the voices |
+| `GEMINI_API_KEY` | yes | Reading graphs, answering questions, judging facts |
+| `GEMINI_MODEL` | no | The Gemini model to try first |
+| `OPENROUTER_API_KEY` | no | Last backup when no Gemini model answers (not for the step that listens to the teacher's voice) |
+
+After `GEMINI_MODEL`, the order is `gemini-3.6-flash`, `gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, then OpenRouter. Models your key cannot use are skipped.
+
+### The notebook
+
+[`gradium-voice-challenge (9).ipynb`](<gradium-voice-challenge (9).ipynb>) runs on the TensorTonic hosted notebook or in your own Jupyter.
+
+1. Give it the keys as environment variables. **The notebook does not read `.env` itself.**
+   - On TensorTonic: add them in the notebook's key tab.
+   - On your computer: start Jupyter from the repo folder with the keys loaded from `.env`:
+     ```
+     pip install jupyterlab
+     python -m dotenv run -- python -m jupyter lab
+     ```
+2. In CELL 1, choose a clip:
+   - `roses`, `supply_shift` or `syn_coffee`: set `CLIP_ID`.
+   - `wages`: set `CLIP_ID`, and also change `VIDEO_URL` and `CLIP_START` to the values in the comment below them.
+   - Your own lecture: fill in the **TRY IT ON YOUR OWN LECTURE** block with an `.mp4` link or file name and a start time.
+3. Run all. Gradium and Gemini results are cached in `cache/`, so re-runs cost almost nothing. The narrated video is saved in `out/<clip>/`.
+
+### The upload app
+
+```
+python ui/server.py
+```
+
+This opens http://127.0.0.1:8000, where you can upload a video (up to 300 MB) and watch or download the narrated version. It reads the keys from `.env`. It uses the first 90 seconds of the video, narrates one video at a time, and only listens on your own computer. It has no talk-back for your own video.
+
+On a fresh clone the app uses two Gradium library voices. It uses the designed voices once the notebook has created them on your account (CELL 4c, saved in `cache/designed_voices.json`).
+
+### The tests
+
+```
+python tests/test_notebook.py
+```
+
+They need both keys in `.env`. The fact judge test makes one or two real Gemini requests.
+
+### Two limits you will hit
+
+- **Gemini free tier:** 20 requests per day per model on the flash models we measured. When one model is used up, the next one is tried.
+- **Gradium sessions:** the account we used allowed 2 sessions at once, so run one clip at a time.
 
 ## Limitations
 
-- English only (Gradium supports English, French, Spanish, Portuguese, German).
-- The vision model is the weakest link: the number guard removes unsupported numbers but cannot add missing facts.
-- Pause mode adds time to the lecture (about 57% on the `wages` clip), the accepted trade-off of extended audio description.
+- English only for now (Gradium itself supports English, French, Spanish, Portuguese, German).
+- The vision model is the weakest link: the number guard removes unsupported numbers but cannot add missing facts. It trusts the vision model's reading of the printed values and only checks numbers written as digits. If it removes every sentence, the narrator says the visual could not be described reliably.
+- Facts are judged by an AI model, so the scores are strong evidence, not proof. The prompts were also tuned on these four clips, so expect lower scores on new lectures.
+- Pause mode adds time to the lecture (about 69% on the `wages` clip), the accepted trade-off of extended audio description.
 - Slide-change thresholds were tuned on four clips; two real lecture clips so far, at 360p.
 
 ## Licences and credits
