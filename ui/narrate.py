@@ -52,7 +52,7 @@ def prepare(ffmpeg):
         raise Problem("This video has no sound. The narrator needs to hear the teacher’s pauses.")
     r = subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", "upload", "-t", str(MAX_SECONDS), "-map", "0:v:0", "-map", "0:a:0",
                         "-vf", "scale=w='min(1280,iw)':h='min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2:out_range=tv,setsar=1",
-                        "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "clip_upload.mp4"],
+                        "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-threads", "2", "-pix_fmt", "yuv420p", "-c:a", "aac", "clip_upload.mp4"],
                        capture_output=True, text=True, errors="replace")
     if r.returncode:
         raise Problem("The video couldn’t be converted. Try saving it as an MP4 first.")
@@ -148,9 +148,10 @@ def run(title):
         words, r = [], {}
         if name != "intro":
             path = asyncio.run(ns["speak"](text))                # cached by CELL 17
-            missing += asyncio.run(ns["self_check"](text, path))["missing"]
-            words = [(s["start"], w) for s in asyncio.run(ns["transcribe"](path.replace(".wav", "_24k.wav"))) for w in s["text"].split()]
             r = ns["results"][int(name[1:])]
+            # the text with digits: the spoken one has its numbers written as words
+            missing += asyncio.run(ns["self_check"](r["spoken_checked"], path))["missing"]
+            words = [(s["start"], w) for s in asyncio.run(ns["transcribe"](path.replace(".wav", "_24k.wav"))) for w in s["text"].split()]    # self_check made this file
         lines = [[round(s + ns["CHIME_S"], 2) if i else 0, t] for i, (s, t) in enumerate(sentences(text, words, b - a - ns["CHIME_S"]))]
         label = "Introduction" if name == "intro" else ("What changed: " if "change_of" in r else "Graph: ") + (r.get("title") or r.get("type") or "untitled")
         cues.append([round(a, 2), round(b, 2), label, lines])

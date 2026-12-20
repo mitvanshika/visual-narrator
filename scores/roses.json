@@ -4,11 +4,15 @@
     "narrated_at": 22,
     "what": "Figure 1-1: Market for Roses",
     "detected": true,
+    "judged_by": "gemini-3.1-flash-lite",
     "gemini_facts": "7/7",
+    "gemini_wrong": [],
     "gemini_invented": [],
     "guarded_facts": "7/7",
+    "guarded_wrong": [],
     "guarded_invented": [],
     "heard_facts": "7/7",
+    "heard_wrong": [],
     "heard_invented": []
   }
 ]

@@ -220,17 +220,17 @@ footer{border-top:1px solid #ffffff40;font-size:15px}footer p+p{margin-top:8px}
 </section>
 
 <section class="band" id="symbols">
- <h2>Symbols are read as words</h2>
- <p class="lead">Sent as they are, symbols like kΩ and θ can come out wrong. A custom Gradium pronunciation dictionary with 12 rules fixes most of them. The text under each button is what speech-to-text heard.</p>
+ <h2>We caught Gradium misreading Greek symbols, and fixed it</h2>
+ <p class="lead">In our tests, all four Greek letters we sent to the voice came back wrong: Ω, μ, θ and π. So we added a custom Gradium pronunciation dictionary: 12 rules that swap each symbol for its spoken words, such as θ for “theta”. Play both versions. The text under each button is what speech-to-text heard, with the mistakes marked.</p>
  <div id="syms"></div>
  <h3 style="margin-top:36px">Words heard wrong, average of the four sentences</h3>
  <div class="bars" id="bars"></div>
- <p class="note">A small test: four sentences, one run each, scored by speech-to-text, with rules written for these same symbols. <code>speakable()</code> is our own step that rewrites symbols before sending them.</p>
+ <p class="note">A small test: four sentences, one run each, scored by speech-to-text, with rules written for these same symbols. <code>speakable()</code> is our own step that rewrites symbols before sending them. It scored the same as the dictionary, and it is what the narrator in the videos uses.</p>
 </section>
 
 <section class="band two even" id="numbers">
  <div><h2>It never says a number it can’t back up</h2><p class="lead">Every spoken number must be printed on the slide or said by the teacher. If it isn’t, the whole sentence is dropped. The finished audio is then transcribed again and compared with an answer key.</p>
- <p class="note">In this example the guard was too strict. It read the line names S2 and S1 as unsupported numbers, which cost one fact in our score. The rule now treats them as names. Neither scored lecture contained an invented number.</p></div>
+ <p class="note">In this example the guard was too strict. It read the line names S2 and S1 as unsupported numbers, which cost one fact in an earlier score. The rule now treats them as names. None of the four scored narrations contained an invented number.</p></div>
  <p class="sheet">The title updates to Market for Wheat: after a frost. <del>The supply curve shifts up and to the left, shown as a new red line labeled S2.</del> <del>The original gold line fades to S1.</del> The new intersection black dot shows the price rises to 3 dollars and quantity falls to 400.</p>
 </section>
 <hr>
@@ -262,19 +262,23 @@ footer{border-top:1px solid #ffffff40;font-size:15px}footer p+p{margin-top:8px}
 </section>
 
 <section class="band" id="results">
- <h2>Measured on two lectures</h2>
- <div class="big"><div><b>18/19</b>graph facts heard correctly in the final audio</div><div><b>0</b>invented numbers</div><div><b>4/4</b>student questions answered correctly</div><div><b>0 s</b>of narration over the teacher</div></div>
+ <h2>Measured on four lectures</h2>
+ <div class="big"><div><b>38/38</b>graph facts heard correctly in the final audio</div><div><b>0</b>invented numbers</div><div><b>16/18</b>student questions answered correctly</div><div><b>0 s</b>of narration over the teacher</div></div>
  <table class="stack"><thead><tr><th>Lecture</th><th>Graphs described</th><th>Facts heard</th><th>Original length</th><th>Narrated length</th></tr></thead>
  <tbody><tr><td data-l="Lecture">Market for Roses, a real MIT lecture</td><td data-l="Graphs described">1</td><td data-l="Facts heard">7 of 7</td><td data-l="Original length">1 min 30 s</td><td data-l="Narrated length">2 min 27 s</td></tr>
- <tr><td data-l="Lecture">Market for Wheat, made by us so every number is known</td><td data-l="Graphs described">2</td><td data-l="Facts heard">11 of 12</td><td data-l="Original length">33 s</td><td data-l="Narrated length">1 min 26 s</td></tr></tbody></table>
+ <tr><td data-l="Lecture">Change in weekly wages, a real MIT lecture</td><td data-l="Graphs described">1</td><td data-l="Facts heard">6 of 6</td><td data-l="Original length">1 min 30 s</td><td data-l="Narrated length">2 min 32 s</td></tr>
+ <tr><td data-l="Lecture">Market for Wheat, made by us so every number is known</td><td data-l="Graphs described">2</td><td data-l="Facts heard">12 of 12</td><td data-l="Original length">33 s</td><td data-l="Narrated length">1 min 32 s</td></tr>
+ <tr><td data-l="Lecture">Market for Coffee, also made by us</td><td data-l="Graphs described">2</td><td data-l="Facts heard">13 of 13</td><td data-l="Original length">37 s</td><td data-l="Narrated length">1 min 44 s</td></tr></tbody></table>
+ <p class="note">An AI model checked each fact against an answer key and had to quote the narration as proof.</p>
  <div class="two even" style="margin-top:44px"><div><h3>Also tested</h3><p style="margin-top:8px">Telling speech-to-text which lecture words to expect raised correct keywords from 24 to 25 of 27, but also added one wrong keyword. We count that as no clear gain.</p></div>
- <div><h3>Limits today</h3><ul class="lim" style="margin-top:8px"><li>English only, and tested on two short lectures.</li><li>Pausing makes the video longer.</li><li>Accuracy depends on the vision model. The guard can remove a wrong number but can’t add a missing fact.</li></ul></div></div>
+ <div><h3>Limits today</h3><ul class="lim" style="margin-top:8px"><li>English only, and tested on four short lectures. The prompts were also tuned on these four clips, so expect lower scores on new lectures.</li><li>Pausing makes the video longer.</li><li>Accuracy depends on the vision model. The guard can remove a wrong number but can’t add a missing fact.</li></ul></div></div>
 </section>
 </main>
 
 <footer class="band" style="padding-block:32px">
  <p>Roses lecture: <a href="https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/">MIT OpenCourseWare 14.01 Principles of Microeconomics, Fall 2023</a>, Lecture 1, Prof. Jonathan Gruber. Licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Shortened, with AI narration added. MIT has not endorsed this project.</p>
- <p>Wheat lecture: our own, with an AI teacher voice. Built for the Gradium and TensorTonic Voice Challenge.</p>
+ <p>Wages lecture: <a href="https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/">MIT OpenCourseWare 14.310x Data Analysis for Social Scientists, Spring 2023</a>, Lecture 23, Prof. Esther Duflo; chart from Ottaviano and Peri (2008). Same licence and changes.</p>
+ <p>Wheat and coffee lectures: our own, with an AI teacher voice. Built for the Gradium and TensorTonic Voice Challenge.</p>
 </footer>
 
 <script>
@@ -285,10 +289,9 @@ const CLIPS={
  roses:{name:'Roses: real MIT lecture',src:'media/roses.mp4',sheet:'media/roses-sheet.jpg',poster:'media/roses-graph.jpg',len:147.4,step:4,cues:[
   [0,18.42,'Introduction',[[0,"This clip is from the first lecture of MIT's Principles of Microeconomics."],[4.3,"The teacher uses a market for roses to explain supply and demand, and shows how opportunity cost leads to the equilibrium, where buyers and sellers agree on a price."],[13.9,"An AI narrator will describe the graph when the lecture pauses."]]],
   [91.27,130.17,'Graph: Market for Roses',[[0,"This diagram illustrates market equilibrium, where supplier willingness to sell matches consumer willingness to buy."],[6.66,"It is a supply and demand graph with quantity on the horizontal axis from zero to 1000 roses, and price on the vertical axis from zero to 4 dollars."],[16.18,"An upward-sloping yellow supply curve rises from lower left to upper right."],[20.82,"A downward-sloping teal demand curve falls from upper left to lower right."],[25.14,"A black dot and red arrow mark their intersection point, highlighted by lines extending to 3 dollars on the price axis and 600 on the quantity axis."],[34.18,"At this equilibrium, buyers and sellers agree on price and quantity."]]]]},
- wheat:{name:'Wheat: the graph changes',src:'media/wheat.mp4',sheet:'media/wheat-sheet.jpg',poster:'media/wheat-before.jpg',len:86,step:4,cues:[
-  [0,5.36,'Introduction',[[0,"This lecture includes audio descriptions of graphs, read by an AI narrator."]]],
-  [8.01,45.61,'Graph: Market for Wheat',[[0,"This supply and demand diagram illustrates market equilibrium for wheat."],[4.16,"The horizontal axis shows Quantity from 0 to 1000, and the vertical axis shows Price in dollars from 0 to 5."],[12.08,"A teal demand line labeled D starts at the top left of the vertical axis and slopes downward to the bottom right, showing buyers want less at higher prices."],[21.52,"A gold supply line labeled S starts at the bottom left origin and slopes upward to the right, showing producers supply more at higher prices."],[30.16,"A black dot marks their intersection, connected by dashed lines to a price of 2 dollars and a quantity of 600."]]],
-  [61.76,71.84,'What changed: after a frost',[[0,"The title updates to Market for Wheat: after a frost."],[3.12,"The new intersection black dot shows the price rises to 3 dollars and quantity falls to 400."]]]]}};
+ wages:{name:'Wages: a hard 3D chart',src:'media/wages.mp4',sheet:'media/wages-sheet.jpg',poster:'media/wages-graph.jpg',len:152.2,step:4,cues:[
+  [0.0, 18.02, "Introduction", [[0, "This clip is from an MIT lecture on visualizing data by Esther Duflo."], [4.61, "She shows a three dimensional bar chart of wage changes as an example of a graph that is hard to read."], [10.91, "An AI narrator will describe the graph when the lecture pauses."], [14.81, "A soft two note chime plays before each description."]]],
+  [102.42, 146.6, "Graph: Change in weekly wages, 1990-2006", [[0, "This 3D bar chart illustrates wage changes by education and experience group."], [5.22, "The vertical axis shows percent ranging from minus 6 percent to 12 percent, and the horizontal axis shows four groups from some high school to college graduate."], [15.22, "Two bars appear for each group, representing young and old workers."], [19.46, "For some high school, young workers show 0.4 percent and old workers show minus 5.4 percent."], [26.02, "For high school graduates, young is minus 1.2 percent and old is minus 1.3 percent."], [32.18, "For some college, young is minus 1.2 percent and old is minus 3.0 percent."], [38.02, "For college graduates, young is 11.3 percent and old is 6.0 percent."]]]]}};
 const v=$('v'), seek=$('seek'), tip=$('tip');
 let clip, last='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);   // uploaded titles and AI text are not trusted as HTML
