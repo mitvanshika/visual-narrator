@@ -116,7 +116,7 @@ After `GEMINI_MODEL`, the order is `gemini-3.6-flash`, `gemini-3.8-flash`, `gemi
 
 ### The notebook
 
-[`gradium-voice-challenge (9).ipynb`](<gradium-voice-challenge (9).ipynb>) runs on the TensorTonic hosted notebook or in your own Jupyter.
+[`gradium-voice-challenge (10).ipynb`](<gradium-voice-challenge (10).ipynb>) runs on the TensorTonic hosted notebook or in your own Jupyter.
 
 1. Give it the keys as environment variables. **The notebook does not read `.env` itself.**
    - On TensorTonic: add them in the notebook's key tab.
