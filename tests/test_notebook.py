@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
-NOTEBOOK = next(ROOT.glob("gradium-voice-challenge*.ipynb"))
+NOTEBOOK = ROOT / "gradium-voice-challenge (8).ipynb"
 cells = {}
 for c in json.loads(NOTEBOOK.read_text(encoding="utf-8"))["cells"]:
     src = "".join(c["source"])
