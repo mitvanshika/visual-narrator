@@ -18,13 +18,14 @@ MIT OpenCourseWare content is licensed under [CC BY-NC-SA 4.0](https://creativec
 
 ## Demo
 
-**MIT 14.01, Lecture 1 (Jonathan Gruber): supply and demand for roses**
+Click a clip to open or download it.
 
-<!-- Edit this file on GitHub and drag out/roses/narrated_small.mp4 here: it will play inline -->
-
-**MIT 14.310x, Lecture 23 (Esther Duflo): a hard-to-read 3D bar chart of wage changes**
-
-<!-- drag out/wages/narrated_small.mp4 here -->
+| Narrated clip | Lecture | Length |
+|---|---|---|
+| [`roses`](demo/roses.mp4) | MIT 14.01, Lecture 1 (Jonathan Gruber): supply and demand for roses | 2:27 |
+| [`wages`](demo/wages.mp4) | MIT 14.310x, Lecture 23 (Esther Duflo): a hard-to-read 3D bar chart of wage changes | 2:23 |
+| [`supply_shift`](demo/supply_shift.mp4) | Synthetic: market for wheat, supply shifts left after a frost | 1:34 |
+| [`syn_coffee`](demo/syn_coffee.mp4) | Synthetic: market for coffee, supply shifts right | 1:58 |
 
 Listen for: the teacher → the video freezes on the graph → a soft two-note chime → the AI narrator describes the graph → the lecture continues.
 
