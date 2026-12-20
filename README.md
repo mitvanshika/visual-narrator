@@ -10,9 +10,11 @@ Visual Narrator watches a lecture, finds the moments that depend on a graph, **p
 ### Lectures used
 | Clip | Source | Part used |
 |---|---|---|
-| **roses** | [MIT OCW 14.01 Principles of Microeconomics, Fall 2023 — Lecture 1](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/) | 15:06 – 16:36 |
+| **roses** | [MIT OCW 14.01 Principles of Microeconomics, Fall 2023 — Lecture 1](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/resources/lec-1-introduction-to-principles-of-microeconomics-and-supply-demand/) | 15:06 – 16:36 |
 | **wages** | [MIT OCW 14.310x Data Analysis for Social Scientists, Spring 2023 — Lecture 23](https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/14310x-lecture-23_360p_16_9.mp4) | from 38:52 |
 | **syn_coffee**, **supply_shift** | Synthetic lectures drawn in the notebook (every number known) | — |
+
+MIT OpenCourseWare content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 MIT OpenCourseWare content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
