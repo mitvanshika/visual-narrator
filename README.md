@@ -77,7 +77,6 @@ All narrated clips are in [`demo/`](demo/).
 | 1 | **Keyword boosting fixes real lecture mishearings.** Without boosting, STT wrote "the price of *rose* is low/high" (the professor said "roses"), on two runs. With `keywords` boost 3 both were correct and nothing was inserted wrongly; boost 6 gave no further gain. WER 10.1% → 9.4%. | VUltbotDygg |
 | 2 | **"1,000" came back wrong.** "The number of roses from 0 to 1,000" was heard back as "from 0 to 10,000". Writing "one thousand" fixed it, so numbers are now spoken as words. | _wKGHl8Rx-A |
 | 3 | **Greek letters are misread; a pronunciation dictionary fixes them.** "The angle θ is 45° and π is about 3.14" was heard as "The angle *thuff*… and *pH* is about 3.14". Mean WER over 4 symbol sentences: raw 7%, `rewrite_rules` 5%, our normaliser 2%, Gradium pronunciation dictionary 2%. | Da7CeBWm0-Y, 4FURq7YltQo |
-| 4 | **The AI watermark survives our export**: detected in the raw narration and in the re-encoded MP4 audio (confidence 1.00); the real lecture was not flagged (0.97). | – |
 
 ## Run it
 
